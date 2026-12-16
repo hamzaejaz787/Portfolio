@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Bot,
@@ -8,12 +8,12 @@ import {
   Lock,
   Plug,
   Terminal,
-} from 'lucide-react'
-import type { Ref } from 'react'
-import type { Project } from '../data/content'
-import { cn } from '../lib/cn'
-import { EASE } from '../lib/motion'
-import { GithubIcon } from './BrandIcons'
+} from "lucide-react";
+import type { Ref } from "react";
+import type { Project } from "../data/content";
+import { cn } from "../lib/cn";
+import { EASE } from "../lib/motion";
+import { GithubIcon } from "./BrandIcons";
 
 const coverIcons = {
   rfid: Cpu,
@@ -22,21 +22,30 @@ const coverIcons = {
   bot: Bot,
   terminal: Terminal,
   plug: Plug,
-} as const
+} as const;
 
 type ProjectCardProps = {
-  project: Project
-  index: number
-  ref?: Ref<HTMLElement>
-}
+  project: Project;
+  index: number;
+  ref?: Ref<HTMLElement>;
+};
 
-function GeneratedCover({ project, index }: { project: Project; index: number }) {
-  const Icon = coverIcons[project.coverIcon ?? 'folder'] ?? FolderKanban
-  const numeral = String(index + 1).padStart(2, '0')
+function GeneratedCover({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
+  const Icon = coverIcons[project.coverIcon ?? "folder"] ?? FolderKanban;
+  const numeral = String(index + 1).padStart(2, "0");
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#08080a]">
-      <div aria-hidden="true" className="bg-grid-sm absolute inset-0 opacity-50" />
+      <div
+        aria-hidden="true"
+        className="bg-grid-sm absolute inset-0 opacity-50"
+      />
       <div
         aria-hidden="true"
         className="project-cover-glow absolute inset-0 opacity-60 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
@@ -44,7 +53,7 @@ function GeneratedCover({ project, index }: { project: Project; index: number })
 
       <span
         aria-hidden="true"
-        className="absolute inset-0 flex select-none items-center justify-center font-display text-[9rem] font-bold leading-none tracking-[-0.06em] text-white/[0.06] transition-transform duration-700 ease-out group-hover:scale-105 group-focus-within:scale-105"
+        className="absolute inset-0 flex select-none items-center justify-center font-display text-[9rem] font-bold leading-none tracking-[-0.06em] text-white/6 transition-transform duration-700 ease-out group-hover:scale-105 group-focus-within:scale-105"
       >
         {numeral}
       </span>
@@ -53,7 +62,7 @@ function GeneratedCover({ project, index }: { project: Project; index: number })
         <div className="relative transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:rotate-3 group-focus-within:-translate-y-0.5 group-focus-within:rotate-3">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-2 rounded-[1.5rem] border border-white/10"
+            className="pointer-events-none absolute -inset-2 rounded-3xl border border-white/10"
           />
           <span className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white/15 bg-black/40 text-white/90 backdrop-blur">
             <Icon size={32} strokeWidth={1.25} aria-hidden="true" />
@@ -81,18 +90,18 @@ function GeneratedCover({ project, index }: { project: Project; index: number })
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent"
       />
     </div>
-  )
+  );
 }
 
 export function ProjectCard({ project, index, ref }: ProjectCardProps) {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotion();
 
-  const isInternal = project.category === 'Internal'
-  const liveUrl = isInternal ? undefined : project.previewUrl
-  const hasImage = Boolean(project.image)
+  const isInternal = project.category === "Internal";
+  const liveUrl = isInternal ? undefined : project.previewUrl;
+  const hasImage = Boolean(project.image);
 
   const media = hasImage ? (
     <img
@@ -102,11 +111,11 @@ export function ProjectCard({ project, index, ref }: ProjectCardProps) {
       height={711}
       loading="lazy"
       decoding="async"
-      className="h-full w-full object-cover object-top grayscale transition-[filter,scale] duration-[900ms] ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-focus-within:scale-[1.04] group-focus-within:grayscale-0"
+      className="h-full w-full object-cover object-top grayscale transition-[filter,scale] duration-900 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-focus-within:scale-[1.04] group-focus-within:grayscale-0"
     />
   ) : (
     <GeneratedCover project={project} index={index} />
-  )
+  );
 
   return (
     <motion.article
@@ -117,7 +126,11 @@ export function ProjectCard({ project, index, ref }: ProjectCardProps) {
       exit={
         reduce
           ? undefined
-          : { opacity: 0, scale: 0.97, transition: { duration: 0.25, ease: EASE } }
+          : {
+              opacity: 0,
+              scale: 0.97,
+              transition: { duration: 0.25, ease: EASE },
+            }
       }
       transition={{
         duration: 0.5,
@@ -128,14 +141,14 @@ export function ProjectCard({ project, index, ref }: ProjectCardProps) {
       whileHover={reduce ? undefined : { y: -4 }}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color] duration-300 hover:border-line-strong focus-within:border-line-strong"
     >
-      <div className="relative aspect-[16/10] shrink-0 overflow-hidden border-b border-line bg-[#08080a]">
+      <div className="relative aspect-16/10 shrink-0 overflow-hidden border-b border-line bg-[#08080a]">
         {liveUrl ? (
           <a
             href={liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit ${project.title}`}
-            className="block h-full w-full [outline-offset:-4px]"
+            className="block h-full w-full -outline-offset-4"
           >
             {media}
           </a>
@@ -158,8 +171,10 @@ export function ProjectCard({ project, index, ref }: ProjectCardProps) {
           </span>
           <span
             className={cn(
-              'rounded-full border bg-black/70 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] backdrop-blur',
-              isInternal ? 'border-white/40 text-white' : 'border-white/10 text-white/85',
+              "rounded-full border bg-black/70 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] backdrop-blur",
+              isInternal
+                ? "border-white/40 text-white"
+                : "border-white/10 text-white/85",
             )}
           >
             {project.category}
@@ -183,9 +198,14 @@ export function ProjectCard({ project, index, ref }: ProjectCardProps) {
           )}
         </h3>
 
-        <p className="mt-2.5 text-[13px] leading-6 text-muted">{project.description}</p>
+        <p className="mt-2.5 text-[13px] leading-6 text-muted">
+          {project.description}
+        </p>
 
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`Technologies used in ${project.title}`}>
+        <ul
+          className="mt-4 flex flex-wrap gap-1.5"
+          aria-label={`Technologies used in ${project.title}`}
+        >
           {project.tags.map((tag) => (
             <li
               key={tag}
@@ -208,7 +228,7 @@ export function ProjectCard({ project, index, ref }: ProjectCardProps) {
                 >
                   Live site
                   <span className="sr-only">
-                    {' '}
+                    {" "}
                     — {project.title} (opens in a new tab)
                   </span>
                   <ArrowUpRight
@@ -220,8 +240,10 @@ export function ProjectCard({ project, index, ref }: ProjectCardProps) {
                 </a>
               ) : (
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                  {isInternal ? <Lock size={11} strokeWidth={1.75} aria-hidden="true" /> : null}
-                  {project.note ?? 'Private project'}
+                  {isInternal ? (
+                    <Lock size={11} strokeWidth={1.75} aria-hidden="true" />
+                  ) : null}
+                  {project.note ?? "Private project"}
                 </span>
               )}
             </div>
@@ -235,12 +257,15 @@ export function ProjectCard({ project, index, ref }: ProjectCardProps) {
               >
                 <GithubIcon className="h-3 w-3" />
                 Code
-                <span className="sr-only"> for {project.title} (opens in a new tab)</span>
+                <span className="sr-only">
+                  {" "}
+                  for {project.title} (opens in a new tab)
+                </span>
               </a>
             ) : null}
           </div>
         </div>
       </div>
     </motion.article>
-  )
+  );
 }

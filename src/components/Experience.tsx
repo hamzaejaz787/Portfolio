@@ -1,17 +1,13 @@
-import { MapPin } from 'lucide-react'
-import { experience } from '../data/content'
-import { Reveal } from './Reveal'
-import { SectionHeading } from './SectionHeading'
+import { MapPin } from "lucide-react";
+import { experience } from "../data/content";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
 
 export function Experience() {
   return (
     <section id="experience" className="py-24 sm:py-28 lg:py-36">
       <div className="shell">
-        <SectionHeading
-          index="03"
-          title="Experience"
-          note="Agencies, product teams, and freelance work — always close to the code and the client."
-        />
+        <SectionHeading index="03" title="Experience" />
 
         <ol className="mt-12 border-y border-line lg:mt-16">
           {experience.map((item, index) => (
@@ -20,7 +16,7 @@ export function Experience() {
               className="border-t border-line first:border-t-0"
             >
               <Reveal delay={Math.min(index * 0.05, 0.25)} y={20}>
-                <article className="grid grid-cols-1 gap-5 px-1 py-8 transition-colors duration-300 hover:bg-white/[0.02] sm:px-3 sm:py-10 lg:grid-cols-12 lg:gap-8">
+                <article className="grid grid-cols-1 gap-5 px-1 py-8 transition-colors duration-300 hover:bg-white/2 sm:px-3 sm:py-10 lg:grid-cols-12 lg:gap-8">
                   <div className="lg:col-span-3">
                     <p className="mono-label text-fg/80">{item.period}</p>
                     <p className="mt-2.5 flex items-center gap-1.5 text-[13px] text-muted">
@@ -57,5 +53,5 @@ export function Experience() {
         </ol>
       </div>
     </section>
-  )
+  );
 }

@@ -1,6 +1,6 @@
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp } from "lucide-react";
 
-const year = new Date().getFullYear()
+const year = new Date().getFullYear();
 
 export function Footer() {
   return (
@@ -17,7 +17,7 @@ export function Footer() {
             </span>
             Hamza
             <span aria-hidden="true" className="text-muted">
-              {' '}
+              {" "}
               /&gt;
             </span>
           </a>
@@ -45,5 +45,5 @@ export function Footer() {
         </a>
       </div>
     </footer>
-  )
+  );
 }

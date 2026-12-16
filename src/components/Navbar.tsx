@@ -1,94 +1,99 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Download } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
-import { navLinks, resumeUrl, socials } from '../data/content'
-import { cn } from '../lib/cn'
-import { EASE } from '../lib/motion'
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Download } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { navLinks, resumeUrl, socials } from "../data/content";
+import { cn } from "../lib/cn";
+import { EASE } from "../lib/motion";
 
-const SECTION_IDS = ['home', ...navLinks.map((link) => link.href.slice(1))]
+const SECTION_IDS = ["home", ...navLinks.map((link) => link.href.slice(1))];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('home')
-  const reduce = useReducedMotion()
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const reduce = useReducedMotion();
 
-  const closeMenu = useCallback(() => setOpen(false), [])
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (section): section is HTMLElement => section !== null,
-    )
-    if (sections.length === 0) return
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const ratios = new Map<string, number>()
+  useEffect(() => {
+    const sections = SECTION_IDS.map((id) =>
+      document.getElementById(id),
+    ).filter((section): section is HTMLElement => section !== null);
+    if (sections.length === 0) return;
+
+    const ratios = new Map<string, number>();
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0)
+          ratios.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0,
+          );
         }
 
-        let bestId = ''
-        let bestRatio = -1
+        let bestId = "";
+        let bestRatio = -1;
         for (const section of sections) {
-          const ratio = ratios.get(section.id) ?? 0
+          const ratio = ratios.get(section.id) ?? 0;
           if (ratio > bestRatio) {
-            bestRatio = ratio
-            bestId = section.id
+            bestRatio = ratio;
+            bestId = section.id;
           }
         }
 
-        if (bestRatio > 0) setActive(bestId)
+        if (bestRatio > 0) setActive(bestId);
       },
       {
-        rootMargin: '-35% 0px -55% 0px',
+        rootMargin: "-35% 0px -55% 0px",
         threshold: [0, 0.25, 0.5, 1],
       },
-    )
+    );
 
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (!open) return
+    if (!open) return;
 
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
-    }
+      if (event.key === "Escape") setOpen(false);
+    };
     const onResize = () => {
-      if (window.innerWidth >= 1024) setOpen(false)
-    }
+      if (window.innerWidth >= 1024) setOpen(false);
+    };
 
-    window.addEventListener('keydown', onKeyDown)
-    window.addEventListener('resize', onResize)
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
 
     return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', onKeyDown)
-      window.removeEventListener('resize', onResize)
-    }
-  }, [open])
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
 
-  const isActive = (href: string) => active === href.slice(1)
+  const isActive = (href: string) => active === href.slice(1);
 
   return (
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-          scrolled || open ? 'border-b border-line bg-ink/80 backdrop-blur-xl' : 'bg-transparent',
+          "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+          scrolled || open
+            ? "border-b border-line bg-ink/80 backdrop-blur-xl"
+            : "bg-transparent",
         )}
       >
         <div className="shell flex h-20 items-center justify-between gap-4">
@@ -113,29 +118,26 @@ export function Navbar() {
             </span>
           </a>
 
-          <nav
-            aria-label="Primary"
-            className="hidden rounded-full border border-line bg-white/[0.02] p-1 backdrop-blur lg:block"
-          >
+          <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-0.5">
               {navLinks.map((link) => {
-                const current = isActive(link.href)
+                const current = isActive(link.href);
                 return (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      aria-current={current ? 'page' : undefined}
+                      aria-current={current ? "page" : undefined}
                       className={cn(
-                        'inline-flex rounded-full px-4 py-2 text-sm transition-colors duration-300',
+                        "inline-flex rounded-full px-4 py-2 text-sm transition-colors duration-300",
                         current
-                          ? 'bg-fg text-ink'
-                          : 'text-muted hover:bg-white/[0.04] hover:text-fg',
+                          ? "bg-fg text-ink"
+                          : "text-muted hover:bg-white/4 hover:text-fg",
                       )}
                     >
                       {link.label}
                     </a>
                   </li>
-                )
+                );
               })}
             </ul>
           </nav>
@@ -145,8 +147,8 @@ export function Navbar() {
               href={resumeUrl}
               download
               className={cn(
-                'hidden h-10 items-center gap-2 rounded-full border border-line px-5 text-xs font-medium text-fg transition-colors duration-300 hover:border-fg hover:bg-fg hover:text-ink sm:inline-flex',
-                open && 'sm:hidden',
+                "hidden h-10 items-center gap-2 rounded-full border border-line px-5 text-xs font-medium text-fg transition-colors duration-300 hover:border-fg hover:bg-fg hover:text-ink sm:inline-flex",
+                open && "sm:hidden",
               )}
             >
               <Download size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -158,10 +160,12 @@ export function Navbar() {
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.02] text-fg transition-colors duration-300 hover:border-line-strong hover:bg-white/[0.05] lg:hidden"
+              aria-label={
+                open ? "Close navigation menu" : "Open navigation menu"
+              }
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/2 text-fg transition-colors duration-300 hover:border-line-strong hover:bg-white/5 lg:hidden"
             >
-              <span aria-hidden="true" className="relative block h-3.5 w-[18px]">
+              <span aria-hidden="true" className="relative block h-3.5 w-4.5">
                 <motion.span
                   className="absolute left-0 top-0 block h-px w-full bg-current"
                   initial={false}
@@ -177,7 +181,9 @@ export function Navbar() {
                 <motion.span
                   className="absolute bottom-0 left-0 block h-px w-full bg-current"
                   initial={false}
-                  animate={open ? { y: -6.5, rotate: -45 } : { y: 0, rotate: 0 }}
+                  animate={
+                    open ? { y: -6.5, rotate: -45 } : { y: 0, rotate: 0 }
+                  }
                   transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
                 />
               </span>
@@ -201,10 +207,13 @@ export function Navbar() {
               aria-hidden="true"
               className="bg-grid pointer-events-none absolute inset-0 opacity-20"
             />
-            <nav aria-label="Mobile" className="shell relative flex min-h-full flex-col pb-10 pt-4">
+            <nav
+              aria-label="Mobile"
+              className="shell relative flex min-h-full flex-col pb-10 pt-4"
+            >
               <ul>
                 {navLinks.map((link, index) => {
-                  const current = isActive(link.href)
+                  const current = isActive(link.href);
                   return (
                     <motion.li
                       key={link.href}
@@ -220,17 +229,19 @@ export function Navbar() {
                       <a
                         href={link.href}
                         onClick={closeMenu}
-                        aria-current={current ? 'page' : undefined}
+                        aria-current={current ? "page" : undefined}
                         className={cn(
-                          'flex w-full items-baseline justify-between gap-4 py-5 font-display text-3xl font-medium tracking-[-0.03em] transition-colors duration-300',
-                          current ? 'text-fg' : 'text-fg/80 hover:text-fg',
+                          "flex w-full items-baseline justify-between gap-4 py-5 font-display text-3xl font-medium tracking-[-0.03em] transition-colors duration-300",
+                          current ? "text-fg" : "text-fg/80 hover:text-fg",
                         )}
                       >
                         <span>{link.label}</span>
-                        <span className="mono-label">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="mono-label">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
                       </a>
                     </motion.li>
-                  )
+                  );
                 })}
               </ul>
 
@@ -258,8 +269,14 @@ export function Navbar() {
                     <a
                       key={social.label}
                       href={social.href}
-                      target={social.href.startsWith('http') ? '_blank' : undefined}
-                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      target={
+                        social.href.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        social.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       onClick={closeMenu}
                       className="link-underline font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors duration-300 hover:text-fg"
                     >
@@ -273,5 +290,5 @@ export function Navbar() {
         ) : null}
       </AnimatePresence>
     </>
-  )
+  );
 }
