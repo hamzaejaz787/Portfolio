@@ -136,7 +136,7 @@ export const experience: ExperienceItem[] = [
     points: [
       "Developed a full B2C e-commerce platform with Next.js, handling both frontend and backend development and integrating IntelliEvent for event management capabilities.",
       "Built an interactive operations dashboard with real-time data tracking and intelligent alerts, unifying visibility across 50+ country operations and eliminating missed orders that were previously falling through the cracks.",
-      "Leading Horizon RFID: a React Native scanner, on-prem RFID readers, a Next.js dashboard, and a Firebase backend, validating checkout and check-in against the ERP in real time.",
+      "Leading RFID tracker: a real-time React Native scanner, on-prem RFID readers, a Next.js dashboard, and a Firebase backend, validating checkout and check-in against the ERP in real time.",
       "Built internal tools with Base44, including an event registration portal with automated confirmation emails and an iPad checkout app with QR receipts and thermal receipt printing, working in staged prompts and running security and bug audits before launch.",
     ],
   },
@@ -197,7 +197,7 @@ export const experience: ExperienceItem[] = [
 
 export const projects: Project[] = [
   {
-    title: "Horizon RFID",
+    title: "Real-time asset tracking",
     description:
       "An end-to-end RFID asset-tracking platform: a React Native scanner, on-prem readers, a Next.js operations dashboard, and a Firebase backend validating every checkout and check-in against the ERP in real time.",
     tags: ["Next.js", "React Native", "Firebase", "RFID"],
